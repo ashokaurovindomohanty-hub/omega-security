@@ -1,3 +1,4 @@
+import EDR from "@/pages/EDR";
 import UserManual from "@/pages/UserManual";
 import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/clerk-react"
 import BootSequence from "@/components/BootSequence";
@@ -47,19 +48,22 @@ function RootLayout() {
     </div>
   );
 }
-
 const indexRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/",
   component: () => null,
 });
-const manualRoute = createRoute({
- getParentRoute: () => rootRoute,
- path: "/manual",
- component: UserManual,
+const edrRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/edr",
+  component: EDR,
 });
-
-const routeTree = rootRoute.addChildren([indexRoute, manualRoute])
+const manualRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/manual",
+  component: UserManual,
+});
+const routeTree = rootRoute.addChildren([indexRoute, edrRoute, manualRoute])
 
 const router = createRouter({ routeTree });
 
